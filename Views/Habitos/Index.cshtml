@@ -1,0 +1,60 @@
+@model IEnumerable<Gestorhabitos.Models.DTOs.HabitoDTO>
+@{
+    ViewData["Title"] = "Mis Hábitos";
+}
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <h2>Mis Hábitos</h2>
+        <a asp-action="Create" class="btn btn-success">Crear Nuevo Hábito</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No tienes hábitos registrados. <a asp-action="Create">Crea tu primer hábito</a> para comenzar.
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var habito in Model)
+        {
+            <div class="col-md-6 mb-3">
+                <div class="card @(habito.Activo ? "" : "bg-light")">
+                    <div class="card-header">
+                        <h5>@habito.Nombre @if (!habito.Activo) { <span class="badge bg-secondary">Inactivo</span> }</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(habito.Descripcion))
+                        {
+                            <p class="card-text">@habito.Descripcion</p>
+                        }
+                        
+                        <p><strong>Frecuencia:</strong> @habito.Frecuencia</p>
+                        <p><strong>Creado:</strong> @habito.FechaCreacion.ToString("dd/MM/yyyy")</p>
+
+                        <div class="mb-2">
+                            <strong>Progreso:</strong>
+                            <div class="progress">
+                                <div class="progress-bar @(habito.PorcentajeCumplimiento >= 70 ? "bg-success" : habito.PorcentajeCumplimiento >= 40 ? "bg-warning" : "bg-danger")" 
+                                     style="width: @habito.PorcentajeCumplimiento%">
+                                    @habito.PorcentajeCumplimiento%
+                                </div>
+                            </div>
+                            <small class="text-muted">@habito.RegistrosCompletados de @habito.TotalRegistros completados</small>
+                        </div>
+
+                        <div class="btn-group">
+                            <a asp-action="Details" asp-route-id="@habito.HabitoId" class="btn btn-sm btn-primary">Ver</a>
+                            <a asp-controller="Registros" asp-action="Index" asp-route-habitoId="@habito.HabitoId" class="btn btn-sm btn-success">Registros</a>
+                            <a asp-action="Edit" asp-route-id="@habito.HabitoId" class="btn btn-sm btn-warning">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@habito.HabitoId" class="btn btn-sm btn-danger">Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

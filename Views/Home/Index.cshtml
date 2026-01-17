@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4">Gestor de Hábitos</h1>
+            <p class="lead">Lleva un seguimiento de tus hábitos diarios</p>
+        </div>
+    </div>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h4>¡Hola, @User.Identity.Name!</h4>
+                <p>Bienvenido de nuevo a tu gestor de hábitos.</p>
+                <a asp-controller="Habitos" asp-action="Index" class="btn btn-primary">Ver mis hábitos</a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3>¿Qué es esto?</h3>
+                    <p>Esta aplicación te permite crear y gestionar tus hábitos personales, como hacer ejercicio, leer, o cualquier actividad que quieras hacer de forma regular.</p>
+                    <p>Puedes registrar cada día si has cumplido con tus hábitos y ver tu progreso.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Empezar</h3>
+                    <p>Para usar la aplicación necesitas crear una cuenta.</p>
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg">Registrarse</a>
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">Ya tengo cuenta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <h3>Características</h3>
+            <ul class="list-group">
+                <li class="list-group-item">✓ Crea tus hábitos personalizados</li>
+                <li class="list-group-item">✓ Registra tu progreso diario</li>
+                <li class="list-group-item">✓ Ve estadísticas de cumplimiento</li>
+                <li class="list-group-item">✓ Tus datos están seguros y privados</li>
+            </ul>
+        </div>
+    </div>
+}

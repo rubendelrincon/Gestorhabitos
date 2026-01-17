@@ -1,0 +1,42 @@
+@model Gestorhabitos.Models.DTOs.HabitoDTO
+@{
+    ViewData["Title"] = "Detalles del Hábito";
+}
+
+<h2>@Model.Nombre</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.Descripcion))
+        {
+            <p><strong>Descripción:</strong> @Model.Descripcion</p>
+        }
+        <p><strong>Frecuencia:</strong> @Model.Frecuencia</p>
+        <p><strong>Fecha de Creación:</strong> @Model.FechaCreacion.ToString("dd/MM/yyyy")</p>
+        <p><strong>Estado:</strong> @(Model.Activo ? "Activo" : "Inactivo")</p>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Estadísticas</h5>
+                <p><strong>Porcentaje de Cumplimiento:</strong> @Model.PorcentajeCumplimiento%</p>
+                <div class="progress mb-3">
+                    <div class="progress-bar @(Model.PorcentajeCumplimiento >= 70 ? "bg-success" : Model.PorcentajeCumplimiento >= 40 ? "bg-warning" : "bg-danger")" 
+                         style="width: @Model.PorcentajeCumplimiento%">
+                    </div>
+                </div>
+                <p><strong>Registros Completados:</strong> @Model.RegistrosCompletados</p>
+                <p><strong>Total de Registros:</strong> @Model.TotalRegistros</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<a asp-controller="Registros" asp-action="Index" asp-route-habitoId="@Model.HabitoId" class="btn btn-success">Ver Registros</a>
+<a asp-action="Edit" asp-route-id="@Model.HabitoId" class="btn btn-warning">Editar</a>
+<a asp-action="Delete" asp-route-id="@Model.HabitoId" class="btn btn-danger">Eliminar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

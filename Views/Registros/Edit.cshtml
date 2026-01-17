@@ -1,0 +1,46 @@
+@model Gestorhabitos.Models.DTOs.CrearRegistroDTO
+@{
+    ViewData["Title"] = "Editar Registro";
+    var habito = ViewBag.Habito as Gestorhabitos.Models.DTOs.HabitoDTO;
+    var registroId = ViewBag.RegistroId as int?;
+}
+
+<h2>Editar Registro</h2>
+@if (habito != null)
+{
+    <h4>Hábito: @habito.Nombre</h4>
+}
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" asp-route-id="@registroId" method="post">
+            <input type="hidden" asp-for="HabitoId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Fecha" class="form-label"></label>
+                <input asp-for="Fecha" class="form-control" type="date" />
+                <span asp-validation-for="Fecha" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="Completado" class="form-check-input" />
+                <label asp-for="Completado" class="form-check-label"></label>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notas" class="form-label"></label>
+                <textarea asp-for="Notas" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notas" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+            <a asp-action="Index" asp-route-habitoId="@Model.HabitoId" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

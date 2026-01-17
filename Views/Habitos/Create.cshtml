@@ -1,0 +1,44 @@
+@model Gestorhabitos.Models.DTOs.CrearHabitoDTO
+@{
+    ViewData["Title"] = "Crear Hábito";
+}
+
+<h2>Crear Nuevo Hábito</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input asp-for="Nombre" class="form-control" placeholder="Ej: Hacer ejercicio, Leer 30 minutos..." />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Descripcion" class="form-label"></label>
+                <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Frecuencia" class="form-label"></label>
+                <select asp-for="Frecuencia" class="form-select">
+                    <option value="Diario">Diario</option>
+                    <option value="Semanal">Semanal</option>
+                    <option value="Mensual">Mensual</option>
+                </select>
+                <span asp-validation-for="Frecuencia" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Crear Hábito</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

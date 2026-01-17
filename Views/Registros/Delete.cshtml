@@ -1,0 +1,32 @@
+@model Gestorhabitos.Models.DTOs.RegistroDTO
+@{
+    ViewData["Title"] = "Eliminar Registro";
+}
+
+<h2 class="text-danger">Eliminar Registro</h2>
+<hr />
+
+<div class="alert alert-danger">
+    <p>¿Estás seguro de que quieres eliminar este registro? Esta acción no se puede deshacer.</p>
+</div>
+
+<h3>Registro del @Model.Fecha.ToString("dd/MM/yyyy")</h3>
+<dl class="row">
+    <dt class="col-sm-3">Hábito:</dt>
+    <dd class="col-sm-9">@Model.NombreHabito</dd>
+
+    <dt class="col-sm-3">Fecha:</dt>
+    <dd class="col-sm-9">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Estado:</dt>
+    <dd class="col-sm-9">@(Model.Completado ? "Completado" : "No Completado")</dd>
+
+    <dt class="col-sm-3">Notas:</dt>
+    <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Notas) ? "-" : Model.Notas)</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="RegistroId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" asp-route-habitoId="@Model.HabitoId" class="btn btn-secondary">Cancelar</a>
+</form>
